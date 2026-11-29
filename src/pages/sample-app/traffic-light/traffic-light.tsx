@@ -21,10 +21,13 @@ export default function TrafficLight() {
     const next = nextLight[activeLight];
     const duration = durationByLight[activeLight];
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setActiveLight(next);
     }, duration);
 
+    return () => {
+      clearTimeout(timer);
+    }
 
   }, [activeLight]);
 
