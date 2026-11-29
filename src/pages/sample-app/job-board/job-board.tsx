@@ -15,32 +15,43 @@ type Job = {
 export default function JobBoard() {
     const [idJobs, setIdJobs] = useState<number[]>([])
     const [jobsDetails, setJobsDetails] = useState<Job[]>([])
-    const [limit, setLimit] = useState(6)
+    const [page, setPage] = useState(0);
 
     useEffect(() => {
-        async function getJobs() {
+        async function fetchJobIds() {
             try {
-                const response = await fetch(JOB_STORIES_URL)
-                const jobIds = await response.json()
-                setIdJobs(jobIds)
+                const res = await fetch(JOB_STORIES_URL);
+                const data = await res.json();
+                setIdJobs(data);
+            } catch (e) {
+                console.log('fail fetct job id')
+            }
+        }
+        fetchJobIds();
+    }, [])
 
-                const selectedIdJobs = jobIds.slice(0, limit)
-
-                const jobData = await Promise.all(
+    useEffect(() => {
+        if (idJobs.length === 0) {
+            return;
+        }
+         async function getJobs() {
+            try {
+                const start = page * JOBS_PER_PAGE; // 1 * 6 = 6
+                const end = start + JOBS_PER_PAGE; // 6 + 6 = 12
+                const selectedIdJobs = idJobs.slice(start, end);
+                const jobForPage = await Promise.all(
                     selectedIdJobs.map(async (id: number) => {
-                    const response = await fetch(`${JOB_URL}/${id}.json`)
-                    return response.json()
+                        const response = await fetch(`${JOB_URL}/${id}.json`)
+                        return response.json()
                     }),
                 )
-
-                setJobsDetails(jobData)
+                setJobsDetails(prevState => [...prevState, ...jobForPage])
             } catch (error) {
                 console.error(error)
             }
         }
-
         getJobs()
-    }, [limit])
+    }, [idJobs, page])
 
     return (
         <main className="min-h-screen bg-gray-100 p-3 text-black">
@@ -61,14 +72,12 @@ export default function JobBoard() {
                 </article>
             ))}
 
-            {limit < idJobs.length && (
-                <button
-                    onClick={() => setLimit(limit + JOBS_PER_PAGE)}
-                    className="rounded bg-orange-600 px-3 py-2 text-white"
-                >
-                    Load more jobs
-                </button>
-            )}
+            <button
+                onClick={() => setPage(prevState => prevState + 1)}
+                className="rounded bg-orange-600 px-3 py-2 text-white cursor-pointer"
+            >
+                Load more jobs
+            </button>
         </main>
     )
 }
