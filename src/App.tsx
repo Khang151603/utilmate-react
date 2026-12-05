@@ -27,6 +27,7 @@ function App() {
           <Link to="job-board">Jobs Board</Link>
           <Link to="use-effect">UseEffect</Link>
           <Link to="traffic-light">Traffic Light</Link>
+          <Link to="movie-film">Movie Film</Link>
         </div>
         <div>
           <Button className='cursor-pointer' onClick={handleLogout}>Logout</Button>
