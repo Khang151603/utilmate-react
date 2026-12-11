@@ -15,6 +15,7 @@ import { ContactUs } from "../pages/contact-us";
 import UseEffect from "../pages/fundamental/use-effect";
 import TrafficLight from "../pages/sample-app/traffic-light";
 import { MovieFilm } from "../pages/sample-app/movie-film";
+import UseRef from "../pages/fundamental/use-ref";
 
 export const router = createBrowserRouter([
   {
@@ -66,6 +67,10 @@ export const router = createBrowserRouter([
         path: 'movie-film',
         element: <MovieFilm />
       },
+      {
+        path: 'use-ref',
+        element: <UseRef />
+      }
     ]
   },
   {
