@@ -1,0 +1,1 @@
+export { default as MovieFilm } from './movie-film';
