@@ -1,16 +1,11 @@
 
 import { useEffect, useState } from 'react'
+import ProductDetail from './components/product-detail'
+import ProductTable from './components/product-table'
+import type { Product } from './components/types'
 
 const PRODUCTS_URL = 'https://dummyjson.com/products?limit=5'
 const PRODUCT_URL = 'https://dummyjson.com/product'
-
-type Product = {
-  id: number
-  title: string
-  brand: string
-  stock: number
-  price: number
-}
 
 export default function ElectronicStore() {
   const [products, setProducts] = useState<Product[]>([])
@@ -108,84 +103,12 @@ export default function ElectronicStore() {
           />
         </label>
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[600px] border-collapse bg-white text-left">
-          <thead className="bg-gray-50 text-sm font-semibold uppercase text-gray-600">
-            <tr>
-              <th className="px-6 py-3">Title</th>
-              <th className="px-6 py-3">Brand</th>
-              <th className="px-6 py-3">Stock</th>
-              <th className="px-6 py-3">Price</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {filteredProducts.map((product) => (
-              <tr key={product.id} className="border-t border-gray-200">
-                <td className="px-6 py-4">
-                  <button
-                    type="button"
-                    onClick={() => handleProductClick(product.id)}
-                    className="cursor-pointer text-left font-semibold text-blue-600 hover:underline"
-                  >
-                    {product.title}
-                  </button>
-                </td>
-                <td className="px-6 py-4 text-gray-600">
-                  {product.brand || 'N/A'}
-                </td>
-                <td className="px-6 py-4 text-gray-600">
-                  {product.stock}
-                </td>
-                <td className="px-6 py-4 text-gray-600">
-                  {product.price}
-                </td>
-              </tr>
-            ))}
-
-            {products.length > 0 && filteredProducts.length === 0 && (
-              <tr>
-                <td colSpan={4} className="px-6 py-4 text-gray-600">
-                  No products match your search.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-
-      <section className="mt-7" aria-labelledby="product-detail-heading">
-        <h2 id="product-detail-heading" className="mb-4 text-lg font-bold">
-          Product detail
-        </h2>
-
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[500px] border-collapse bg-white text-left">
-            <thead className="bg-gray-50 text-sm font-semibold uppercase text-gray-600">
-              <tr>
-                <th className="px-6 py-3">ID</th>
-                <th className="px-6 py-3">Title</th>
-                <th className="px-6 py-3">Brand</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr className="border-t border-gray-200">
-                <td className="px-6 py-4 text-blue-600">
-                  {productDetail?.id ?? 'N/A'}
-                </td>
-                <td className="px-6 py-4 text-gray-600">
-                  {productDetail?.title ?? 'N/A'}
-                </td>
-                <td className="px-6 py-4 text-gray-600">
-                  {productDetail?.brand || 'N/A'}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
+      <ProductTable
+        products={filteredProducts}
+        hasProducts={products.length > 0}
+        onProductClick={handleProductClick}
+      />
+      <ProductDetail product={productDetail} />
     </main>
   )
 }
