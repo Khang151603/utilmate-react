@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import ProductDetail from './components/product-detail'
+import ProductSearch from './components/product-search'
 import ProductTable from './components/product-table'
 import type { Product } from './components/types'
 
@@ -92,16 +93,7 @@ export default function ElectronicStore() {
     <main className="min-h-screen bg-gray-100 p-4 text-gray-900">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-xl font-bold">Demo</h1>
-        <label className="flex items-center gap-2">
-          <span>Search:</span>
-
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            className="w-40 rounded-md border border-gray-300 bg-white px-3 py-2 outline-none focus:border-blue-500"
-          />
-        </label>
+        <ProductSearch value={search} onSearchChange={setSearch} />
       </div>
       <ProductTable
         products={filteredProducts}
